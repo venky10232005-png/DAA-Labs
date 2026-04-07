@@ -1,0 +1,42 @@
+#include <iostream>
+using namespace std;
+
+int setArr[100], subset[100];
+int n, target;
+
+void sumOfSubsets(int index, int currentSum, int subsetSize) {
+    if (currentSum == target) {
+        cout << "{ ";
+        for (int i = 0; i < subsetSize; i++)
+            cout << subset[i] << " ";
+        cout << "}" << endl;
+        return;
+    }
+
+    if (index == n || currentSum > target)
+        return;
+
+    // Include element
+    subset[subsetSize] = setArr[index];
+    sumOfSubsets(index + 1, currentSum + setArr[index], subsetSize + 1);
+
+    // Exclude element
+    sumOfSubsets(index + 1, currentSum, subsetSize);
+}
+
+int main() {
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    cout << "Enter elements:\n";
+    for (int i = 0; i < n; i++)
+        cin >> setArr[i];
+
+    cout << "Enter target sum: ";
+    cin >> target;
+
+    cout << "Subsets are:\n";
+    sumOfSubsets(0, 0, 0);
+
+    return 0;
+}
